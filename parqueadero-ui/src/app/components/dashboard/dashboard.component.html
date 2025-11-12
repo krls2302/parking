@@ -1,0 +1,67 @@
+<div class="dashboard-header">
+  <h1>Dashboard del Parqueadero</h1>
+  <div>
+    <button mat-flat-button color="primary" (click)="abrirDialogoRegistro()">
+      <mat-icon>add</mat-icon> Registrar Ingreso
+    </button>
+    <button mat-stroked-button color="warn" (click)="cerrarDia()" style="margin-left: 10px;">
+      <mat-icon>power_settings_new</mat-icon> Cerrar Día
+    </button>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="spinner-container">
+  <mat-spinner></mat-spinner>
+</div>
+
+<div *ngIf="!isLoading" class="dashboard-container">
+  <!-- Columna Motocicletas -->
+  <div class="column">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Motocicletas</mat-card-title>
+        <mat-card-subtitle>
+          Ocupados: {{ motosActivas.length }} / {{ capacidadMotos }}
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div *ngIf="motosActivas.length === 0" class="empty-state">No hay motocicletas.</div>
+        <div *ngFor="let moto of motosActivas" class="vehiculo-card">
+          <div class="placa">{{ moto.placa }}</div>
+          <div class="info">
+            Plaza: {{ moto.plaza_asignada }} <br>
+            Ingreso: {{ moto.hora_ingreso | date:'medium' }}
+          </div>
+          <button mat-icon-button color="accent" (click)="registrarSalida(moto)" aria-label="Registrar salida">
+            <mat-icon>logout</mat-icon>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Columna Vehículos Ligeros -->
+  <div class="column">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Vehículos Ligeros</mat-card-title>
+        <mat-card-subtitle>
+          Ocupados: {{ carrosActivos.length }} / {{ capacidadCarros }}
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div *ngIf="carrosActivos.length === 0" class="empty-state">No hay vehículos.</div>
+        <div *ngFor="let carro of carrosActivos" class="vehiculo-card">
+          <div class="placa">{{ carro.placa }}</div>
+          <div class="info">
+            Plaza: {{ carro.plaza_asignada }} <br>
+            Ingreso: {{ carro.hora_ingreso | date:'medium' }}
+          </div>
+          <button mat-icon-button color="accent" (click)="registrarSalida(carro)" aria-label="Registrar salida">
+            <mat-icon>logout</mat-icon>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
