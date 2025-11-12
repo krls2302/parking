@@ -1,0 +1,31 @@
+# Entornos virtuales de Python
+/backend/venv/
+/venv/
+
+# Archivos de caché de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Base de datos local de SQLite
+/backend/parqueadero.db
+/backend/app/parqueadero.db
+
+# Dependencias de Node.js (¡MUY IMPORTANTE!)
+/frontend/parqueadero-ui/node_modules/
+/node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Archivos de caché y build de Angular
+/frontend/parqueadero-ui/.angular/
+/frontend/parqueadero-ui/dist/
+/frontend/parqueadero-ui/coverage/
+
+# Archivos del editor (VSCode)
+.vscode/
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db
