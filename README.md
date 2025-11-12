@@ -4,9 +4,6 @@ Este proyecto es un sistema completo para la gestión de un parqueadero, constru
 
 El sistema permite registrar ingresos y salidas de vehículos, calcular costos basados en el tiempo de estadía, gestionar la capacidad del parqueadero y aplicar descuentos, todo ello con una arquitectura modular y profesional.
 
-![Dashboard del Proyecto](httpss://i.ibb.co/L58wL5p/dashboard-parqueadero.png) 
-*(Recomendación: Sube una captura de pantalla de tu app a un servicio como [ImgBB](https://imgbb.com/) o similar y reemplaza esta URL)*
-
 ---
 
 ## ✨ Características Principales
