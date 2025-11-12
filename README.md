@@ -71,11 +71,11 @@ source venv/bin/activate
 # Instala las dependencias de Python
 pip install -r requirements.txt
 
-# IMPORTANTE: Si existe una base de datos de pruebas anteriores, bórrala para empezar de cero
-rm -f parqueadero.db
-
 # Ejecuta el servidor de la API
 uvicorn app.main:app --reload
+
+# Abrimos la Documentacion de FastAPI
+http://localhost:8000/docs
 
 ## 3. Configurar y Ejecutar el Frontend (Terminal 2)
 Abre una nueva terminal de WSL. No cierres la primera.
@@ -89,3 +89,6 @@ npm install
 
 # Ejecuta el servidor de desarrollo de Angular
 ng serve -o
+
+# Ingresamos desde el navegador
+http://localhost:4200/dashboard
