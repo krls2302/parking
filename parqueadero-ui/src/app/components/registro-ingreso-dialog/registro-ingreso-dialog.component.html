@@ -1,0 +1,30 @@
+<h1 mat-dialog-title>Registrar Nuevo Ingreso</h1>
+<div mat-dialog-content [formGroup]="form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Tipo de Vehículo</mat-label>
+    <mat-select formControlName="tipo_vehiculo">
+      <mat-option value="vehiculo_ligero">Vehículo Ligero</mat-option>
+      <mat-option value="motocicleta">Motocicleta</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Placa</mat-label>
+    <input matInput formControlName="placa" placeholder="Ej: ABC123" required [style.text-transform]="'uppercase'">
+    <mat-error *ngIf="form.get('placa')?.hasError('required')">La placa es requerida.</mat-error>
+    <mat-error *ngIf="form.get('placa')?.hasError('pattern')">
+      Formato de placa inválido. (Moto: AAA12B, Carro: ABC123)
+    </mat-error>
+  </mat-form-field>
+  
+  <mat-slide-toggle formControlName="descuento_ambiental" color="primary">
+    Aplica Descuento Ambiental
+  </mat-slide-toggle>
+</div>
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="onSubmit()" [disabled]="form.invalid || isSubmitting">
+    <span *ngIf="!isSubmitting">Registrar</span>
+    <mat-spinner *ngIf="isSubmitting" diameter="20"></mat-spinner>
+  </button>
+</div>
